@@ -16,6 +16,14 @@ jobs:
         run: |
           unzip -o MonkModeV3.zip -d project
           cd project/MonkModeV3
+          python3 -c "
+          import pathlib
+          p = pathlib.Path('app/build.gradle.kts')
+          t = p.read_text()
+          t = t.replace('val ks = java.util.Properties().apply { if (ksFile.exists()) ksFile.inputStream().use { load(it) } }', 'val ks = java.util.Properties()\nif (ksFile.exists()) { ksFile.inputStream().use { ks.load(it) } }')
+          p.write_text(t)
+          print('patched')
+          "
           gradle wrapper --gradle-version 8.7
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
