@@ -10,11 +10,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
       - name: Unzip and Build
         run: |
           unzip -o MonkModeV3.zip -d project
           cd project/MonkModeV3
-          gradle assembleDebug
+          gradle wrapper --gradle-version 8.7
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MonkMode-APK
