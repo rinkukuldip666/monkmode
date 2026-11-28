@@ -20,9 +20,12 @@ jobs:
           import pathlib
           p = pathlib.Path('app/build.gradle.kts')
           t = p.read_text()
-          t = t.replace('val ks = java.util.Properties().apply { if (ksFile.exists()) ksFile.inputStream().use { load(it) } }', 'val ks = java.util.Properties()\nif (ksFile.exists()) { ksFile.inputStream().use { ks.load(it) } }')
+          t = t.replace('val ks = java.util.Properties().apply { if (ksFile.exists()) ksFile.inputStream().use { load(it) } }', 'val ks = Properties()\nif (ksFile.exists()) { ksFile.inputStream().use { ks.load(it) } }')
+          t = t.replace('val ks = java.util.Properties()', 'val ks = Properties()')
+          if 'import java.util.Properties' not in t:
+              t = 'import java.util.Properties\n' + t
           p.write_text(t)
-          print('patched')
+          print(p.read_text()[:1000])
           "
           gradle wrapper --gradle-version 8.7
           ./gradlew assembleDebug
