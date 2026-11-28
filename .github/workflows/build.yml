@@ -12,10 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
       - name: Unzip and Build
         run: |
-          unzip -o MonkModeV2.zip -d project
-          cd project/MonkModeV2
+          unzip -o MonkModeV3.zip -d project
+          cd project/MonkModeV3
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MonkMode-APK
-          path: project/MonkModeV2/app/build/outputs/apk/debug/app-debug.apk
+          path: project/MonkModeV3/app/build/outputs/apk/debug/app-debug.apk
