@@ -9,12 +9,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
       - name: Unzip and Build
         run: |
           unzip -o MonkMode.zip -d project
           cd project/MonkMode
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MonkMode-APK
