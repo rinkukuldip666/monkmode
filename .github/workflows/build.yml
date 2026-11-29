@@ -14,22 +14,23 @@ jobs:
           gradle-version: '8.7'
       - name: Unzip and Build
         run: |
-          unzip -o MonkModeV3.zip -d project
-          cd project/MonkModeV3
+          unzip -o MonkModeV4.zip -d project
+          cd project/MonkModeV4
           python3 -c "
-          import pathlib
-          p = pathlib.Path('app/build.gradle.kts')
-          t = p.read_text()
-          t = t.replace('val ks = java.util.Properties().apply { if (ksFile.exists()) ksFile.inputStream().use { load(it) } }', 'val ks = Properties()\nif (ksFile.exists()) { ksFile.inputStream().use { ks.load(it) } }')
-          t = t.replace('val ks = java.util.Properties()', 'val ks = Properties()')
-          if 'import java.util.Properties' not in t:
-              t = 'import java.util.Properties\n' + t
-          p.write_text(t)
-          print(p.read_text()[:1000])
+          import pathlib, glob
+          files = list(pathlib.Path('.').rglob('build.gradle.kts'))
+          print(files)
+          for p in files:
+              t = p.read_text()
+              t = t.replace('val ks = java.util.Properties().apply { if (ksFile.exists()) ksFile.inputStream().use { load(it) } }', 'val ks = Properties()\nif (ksFile.exists()) { ksFile.inputStream().use { ks.load(it) } }')
+              t = t.replace('val ks = java.util.Properties()', 'val ks = Properties()')
+              if 'import java.util.Properties' not in t and 'Properties()' in t:
+                  t = 'import java.util.Properties\n' + t
+              p.write_text(t)
           "
           gradle wrapper --gradle-version 8.7
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MonkMode-APK
-          path: project/MonkModeV3/app/build/outputs/apk/debug/app-debug.apk
+          path: project/MonkModeV4/app/build/outputs/apk/debug/app-debug.apk
