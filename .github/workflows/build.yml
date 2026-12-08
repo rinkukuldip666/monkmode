@@ -26,8 +26,8 @@ jobs:
 
       - name: Unzip project
         run: |
-          unzip -o MonkModeV8.zip -d project
-          cd project/MonkModeV8
+          unzip -o MonkModeV9.zip -d project
+          cd project/MonkModeV9
           python3 -c "
           import pathlib
           files = list(pathlib.Path('.').rglob('build.gradle.kts'))
@@ -48,9 +48,9 @@ jobs:
           timeout_minutes: 15
           max_attempts: 3
           retry_wait_seconds: 60
-          command: cd project/MonkModeV8 && ./gradlew assembleDebug --no-daemon
+          command: cd project/MonkModeV9 && ./gradlew assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MonkMode-V8-APK
-          path: project/MonkModeV8/app/build/outputs/apk/debug/app-debug.apk
+          name: MonkMode-V9-APK
+          path: project/MonkModeV9/app/build/outputs/apk/debug/app-debug.apk
