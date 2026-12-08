@@ -14,8 +14,8 @@ jobs:
           gradle-version: '8.7'
       - name: Unzip and Build
         run: |
-          unzip -o MonkModeV6.zip -d project
-          cd project/MonkModeV6
+          unzip -o MonkModeV7.zip -d project
+          cd project/MonkModeV7
           python3 -c "
           import pathlib, glob
           files = list(pathlib.Path('.').rglob('build.gradle.kts'))
@@ -33,4 +33,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MonkMode-APK
-          path: project/MonkModeV6/app/build/outputs/apk/debug/app-debug.apk
+          path: project/MonkModeV7/app/build/outputs/apk/debug/app-debug.apk
